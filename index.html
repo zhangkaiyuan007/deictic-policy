@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deictic Policy · Language and robot actions</title>
+<meta name="description" content="How does an instruction steer a robot through twelve moves? Watch a recorded RoboTwin rollout and inspect the language-to-action experiments.">
+<meta property="og:title" content="Deictic Policy | Which block moves next?">
+<meta property="og:description" content="Follow one robot through a twelve-step instruction, then see what changes when the same plan is reworded.">
+<meta property="og:image" content="https://zhangkaiyuan007.github.io/deictic-policy/media/film-cover.jpg">
+<meta property="og:url" content="https://zhangkaiyuan007.github.io/deictic-policy/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">Deictic Policy</a><nav aria-label="Sections"><a href="#replay">Rollout</a><a href="#results">Results</a><a href="paper.pdf">Paper PDF ↗</a></nav></div></header>
+<main id="top">
+<section class="hero wrap">
+<div class="intro">
+<p class="over">Robot learning &nbsp; / &nbsp; HKUST(GZ)</p>
+<h1>Deictic Policy</h1>
+<p class="lead">What tells a robot which block to move next?</p>
+<p>On this table, several moves are possible. The instruction picks one. We study how that choice reaches the arms as the robot works through a plan.</p>
+<div class="authors">Kaiyuan Zhang<sup>*</sup>, Yinuo Chen<sup>*</sup>, Yu Han, Fangqiang Ding<sup>†</sup></div>
+<div class="credit">The Hong Kong University of Science and Technology (Guangzhou)<br>* Equal contribution &nbsp; † Corresponding author</div>
+<a class="button" href="paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+</div>
+<figure class="feature"><video controls playsinline preload="metadata" poster="media/film-cover.jpg" aria-label="Deictic Policy project film"><source src="media/deictic-policy.mp4" type="video/mp4"></video>
+<figcaption><span>Project film</span><a href="media/deictic-policy.mp4" download>Download MP4 ↓</a></figcaption>
+</figure>
+</section>
+<section class="band"><div class="wrap section-grid"><div><p class="over">Language and action</p><h2>Which input steers the arm?</h2></div>
+<div><p>A policy can imitate a demonstration by recognizing a familiar scene. To test what guides a movement, we can hold the scene fixed and change an input to the controller.</p>
+<p>We trained an action expert with both the current phrase and a visual target map. On the same recorded pick frames, masking the words changed the predicted action much more than clearing the map.</p>
+<div class="metrics"><div><strong>0.000013</strong><span>Clear the target map</span></div><div><strong>0.046</strong><span>Mask the phrase tokens</span></div></div>
+<p class="note">Mean squared change in normalized action predictions on 1,378 pick frames. Both interventions use the same images, joint state and sampling noise.</p></div></div></section>
+<section class="wrap section-grid" id="replay"><div><p class="over">Recorded rollout</p><h2>Follow the instruction through twelve moves.</h2>
+<p>Deictic Policy tracks the active phrase and marks its target. The action expert receives marked visual features, a pick or place cue, and joint state. Human gaze supervises target selection during pretraining.</p>
+<p class="note">The ring marks the model’s predicted target. Replay shows one head-camera frame per action chunk, at six chunks per second.</p></div>
+<figure><video id="run" controls playsinline preload="metadata" poster="media/replay-cover.jpg" aria-label="Twelve-step simulation rollout"><source src="media/shuttle-replay.mp4" type="video/mp4"></video>
+<div class="chapters" aria-label="Jump to a step" hidden><span>Jump to</span><button data-call="0">Step 1</button><button data-call="69">Step 8</button><button data-call="80">Step 9</button><button data-call="110">Step 12</button></div>
+<figcaption>One uninterrupted test episode in RoboTwin 2.0 simulation.</figcaption></figure></section>
+<section class="band" id="results"><div class="wrap section-grid"><div><p class="over">Closed-loop evaluation</p><h2>Same goals,<br>different wording.</h2>
+<p>Both policies share a vision-language model and train on one- to four-step plans. We test whether each can finish an entire plan unaided when it grows longer or the wording changes.</p></div>
+<div class="tablewrap"><table><caption>Full plans completed out of 40</caption><thead><tr><th scope="col">Test plan</th><th scope="col">Deictic<br>Policy</th><th scope="col">Whole<br>instruction</th></tr></thead>
+<tbody><tr><th scope="row">4 steps</th><td>38–40</td><td>39–40</td></tr><tr><th scope="row">4 steps, reworded</th><td>38–39</td><td>36–37</td></tr><tr><th scope="row">12 steps</th><td>38–39</td><td>5–6</td></tr><tr><th scope="row">12 steps, reworded</th><td>26–29</td><td>0–1</td></tr></tbody></table>
+<p class="note">Range across three training seeds. A plan counts only if the policy completes every step without simulator intervention.</p></div></div>
+<div class="wrap pair"><h3>Reword the rollout above</h3><div><p class="note">First step of the same twelve-step plan</p>
+<p class="quote">“Put the blue block on the orange pad.”</p><p class="quote">“First, move the blue cube so that it rests on the orange pad.”</p>
+<p>In this episode both policies finished the original plan. When we reworded all twelve steps, Deictic Policy again finished unaided. The whole-instruction baseline first needed help on step three.</p></div></div></section>
+<section class="wrap end"><div><p class="over">Preprint</p><h2>Deictic Policy: Learning Closed-Loop Instruction Grounding from Human Gaze</h2></div><a class="button" href="paper.pdf">Read the paper ↗</a></section>
+</main><footer><div class="wrap">Deictic Policy &nbsp; / &nbsp; HKUST(GZ)</div></footer>
+<script>
+const replay = document.querySelector('#run');
+document.querySelector('.chapters').hidden = false;
+document.querySelectorAll('[data-call]').forEach(button => button.addEventListener('click', () => {
+  const start = () => { replay.currentTime = Number(button.dataset.call) / 6; replay.play().catch(() => {}); };
+  if (replay.readyState >= 1) start();
+  else { replay.addEventListener('loadedmetadata', start, {once:true}); replay.load(); }
+}));
+</script>
+</body>
+</html>
