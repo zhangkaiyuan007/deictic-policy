@@ -211,23 +211,6 @@
     </section>
   </section>
 
-  <section id="plan">
-    <h2>Experimental Plan</h2>
-    <p>Section V of the paper specifies four falsifiable studies that test our explicit visual control interface and unified gaze supervision beyond current Shuttle results.</p>
-    <div class="plan-grid">
-      <ol class="plan-list">
-        <li><strong>Stress-testing the visual interface.</strong> Extend Shuttle to 16 and 24 steps and add a visible-progress task, comparing against active-phrase, history-conditioned, and subtask-decoding baselines.</li>
-        <li><strong>Changing the goal in a fixed scene.</strong> Evaluate reversed orders and swapped object roles from an identical initial state to verify that language directly redirects the map and arm.</li>
-        <li><strong>Isolating gaze pretraining, scaling, and noise.</strong> Compare HD-EPIC gaze against native Qwen3-VL pointing and 2D referring-expression pretraining across 50 to 1,000 demos, varying video volume and gaze noise.</li>
-        <li><strong>Real-robot control with VR passthrough gaze.</strong> Collect 50 to 100 demos each on pick-and-place, wiping, and pressing on an ARX X5 arm with PICO VR passthrough gaze to supervise tasks beyond grasping.</li>
-      </ol>
-      <figure class="plan-photo">
-        <img src="media/teleop-planned.jpg" width="800" height="500" loading="lazy" alt="Operator wearing a PICO VR headset teleoperating an ARX X5 robotic arm on a tabletop workspace.">
-        <figcaption><strong>Planned real-robot VR gaze setup.</strong> ARX X5 arm with head RGB-D and wrist cameras plus calibrated PICO VR passthrough gaze to extend unified gaze supervision beyond grasping.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section id="bibtex">
     <div class="bib-head">
       <h2>BibTeX</h2>
