@@ -1,63 +1,257 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deictic Policy · Language and robot actions</title>
-<meta name="description" content="How does an instruction steer a robot through twelve moves? Watch a recorded RoboTwin rollout and inspect the language-to-action experiments.">
-<meta property="og:title" content="Deictic Policy | Which block moves next?">
-<meta property="og:description" content="Follow one robot through a twelve-step instruction, then see what changes when the same plan is reworded.">
-<meta property="og:image" content="https://zhangkaiyuan007.github.io/deictic-policy/media/film-cover.jpg">
-<meta property="og:url" content="https://zhangkaiyuan007.github.io/deictic-policy/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deictic Policy: Learning Closed-Loop Instruction Grounding from Human Gaze</title>
+  <meta name="description" content="Deictic Policy uses visual feedback to turn language into an explicit closed-loop visual control signal inspired and supervised by human eye-hand coordination.">
+  <meta property="og:title" content="Deictic Policy: Learning Closed-Loop Instruction Grounding from Human Gaze">
+  <meta property="og:description" content="Closed-loop instruction grounding inspired and supervised by human gaze for multi-step vision-language-action policies.">
+  <meta property="og:image" content="https://zhangkaiyuan007.github.io/deictic-policy/media/video-poster.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="replay.js"></script>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top">Deictic Policy</a><nav aria-label="Sections"><a href="#replay">Rollout</a><a href="#results">Results</a><a href="paper.pdf">Paper PDF ↗</a></nav></div></header>
-<main id="top">
-<section class="hero wrap">
-<div class="intro">
-<p class="over">Robot learning &nbsp; / &nbsp; HKUST(GZ)</p>
-<h1>Deictic Policy</h1>
-<p class="lead">What tells a robot which block to move next?</p>
-<p>On this table, several moves are possible. The instruction picks one. We study how that choice reaches the arms as the robot works through a plan.</p>
-<div class="authors">Kaiyuan Zhang<sup>*</sup>, Yinuo Chen<sup>*</sup>, Yu Han, Fangqiang Ding<sup>†</sup></div>
-<div class="credit">The Hong Kong University of Science and Technology (Guangzhou)<br>* Equal contribution &nbsp; † Corresponding author</div>
-<a class="button" href="paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
-</div>
-<figure class="feature"><video controls playsinline preload="metadata" poster="media/film-cover.jpg" aria-label="Deictic Policy project film"><source src="media/deictic-policy.mp4" type="video/mp4"></video>
-<figcaption><span>Project film</span><a href="media/deictic-policy.mp4" download>Download MP4 ↓</a></figcaption>
-</figure>
-</section>
-<section class="band"><div class="wrap section-grid"><div><p class="over">Language and action</p><h2>Which input steers the arm?</h2></div>
-<div><p>A policy can imitate a demonstration by recognizing a familiar scene. To test what guides a movement, we can hold the scene fixed and change an input to the controller.</p>
-<p>We trained an action expert with both the current phrase and a visual target map. On the same recorded pick frames, masking the words changed the predicted action much more than clearing the map.</p>
-<div class="metrics"><div><strong>0.000013</strong><span>Clear the target map</span></div><div><strong>0.046</strong><span>Mask the phrase tokens</span></div></div>
-<p class="note">Mean squared change in normalized action predictions on 1,378 pick frames. Both interventions use the same images, joint state and sampling noise.</p></div></div></section>
-<section class="wrap section-grid" id="replay"><div><p class="over">Recorded rollout</p><h2>Follow the instruction through twelve moves.</h2>
-<p>Deictic Policy tracks the active phrase and marks its target. The action expert receives marked visual features, a pick or place cue, and joint state. Human gaze supervises target selection during pretraining.</p>
-<p class="note">The ring marks the model’s predicted target. Replay shows one head-camera frame per action chunk, at six chunks per second.</p></div>
-<figure><video id="run" controls playsinline preload="metadata" poster="media/replay-cover.jpg" aria-label="Twelve-step simulation rollout"><source src="media/shuttle-replay.mp4" type="video/mp4"></video>
-<div class="chapters" aria-label="Jump to a step" hidden><span>Jump to</span><button data-call="0">Step 1</button><button data-call="69">Step 8</button><button data-call="80">Step 9</button><button data-call="110">Step 12</button></div>
-<figcaption>One uninterrupted test episode in RoboTwin 2.0 simulation.</figcaption></figure></section>
-<section class="band" id="results"><div class="wrap section-grid"><div><p class="over">Closed-loop evaluation</p><h2>Same goals,<br>different wording.</h2>
-<p>Both policies share a vision-language model and train on one- to four-step plans. We test whether each can finish an entire plan unaided when it grows longer or the wording changes.</p></div>
-<div class="tablewrap"><table><caption>Full plans completed out of 40</caption><thead><tr><th scope="col">Test plan</th><th scope="col">Deictic<br>Policy</th><th scope="col">Whole<br>instruction</th></tr></thead>
-<tbody><tr><th scope="row">4 steps</th><td>38–40</td><td>39–40</td></tr><tr><th scope="row">4 steps, reworded</th><td>38–39</td><td>36–37</td></tr><tr><th scope="row">12 steps</th><td>38–39</td><td>5–6</td></tr><tr><th scope="row">12 steps, reworded</th><td>26–29</td><td>0–1</td></tr></tbody></table>
-<p class="note">Range across three training seeds. A plan counts only if the policy completes every step without simulator intervention.</p></div></div>
-<div class="wrap pair"><h3>Reword the rollout above</h3><div><p class="note">First step of the same twelve-step plan</p>
-<p class="quote">“Put the blue block on the orange pad.”</p><p class="quote">“First, move the blue cube so that it rests on the orange pad.”</p>
-<p>In this episode both policies finished the original plan. When we reworded all twelve steps, Deictic Policy again finished unaided. The whole-instruction baseline first needed help on step three.</p></div></div></section>
-<section class="wrap end"><div><p class="over">Preprint</p><h2>Deictic Policy: Learning Closed-Loop Instruction Grounding from Human Gaze</h2></div><a class="button" href="paper.pdf">Read the paper ↗</a></section>
-</main><footer><div class="wrap">Deictic Policy &nbsp; / &nbsp; HKUST(GZ)</div></footer>
-<script>
-const replay = document.querySelector('#run');
-document.querySelector('.chapters').hidden = false;
-document.querySelectorAll('[data-call]').forEach(button => button.addEventListener('click', () => {
-  const start = () => { replay.currentTime = Number(button.dataset.call) / 6; replay.play().catch(() => {}); };
-  if (replay.readyState >= 1) start();
-  else { replay.addEventListener('loadedmetadata', start, {once:true}); replay.load(); }
-}));
-</script>
+<main>
+  <header>
+    <h1>Deictic Policy: Learning Closed-Loop<br> Instruction Grounding from Human Gaze</h1>
+    <p class="authors">
+      <span>Kaiyuan Zhang<sup>*</sup></span>
+      <span>Yinuo Chen<sup>*</sup></span>
+      <span>Yu Han</span>
+      <span>Fangqiang Ding<sup>†</sup></span>
+    </p>
+    <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
+    <p class="credit"><sup>*</sup>Equal contribution &emsp; <sup>†</sup>Corresponding author</p>
+    <nav aria-label="Project resources">
+      <a href="paper.pdf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4z M12 2v5h4 M7 10h6 M7 14h5"/></svg>Paper</a>
+      <a href="#video"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="none" d="M4 2.5 17 10 4 17.5Z"/></svg>Video</a>
+      <a href="#method"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="5" height="5" rx="1"/><rect x="12.5" y="4" width="5" height="5" rx="1"/><rect x="7.5" y="12" width="5" height="5" rx="1"/><path d="M7.5 6.5h5 M10 9v3"/></svg>Method</a>
+      <a href="#results"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2v15h16 M6 13v-3 M11 13V4 M16 13V7"/></svg>Results</a>
+      <a href="#bibtex"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3q-3 0-3 3v1q0 3-2 3 2 0 2 3v1q0 3 3 3 M13 3q3 0 3 3v1q0 3 2 3-2 0-2 3v1q0 3-3 3"/></svg>BibTeX</a>
+    </nav>
+  </header>
+
+  <section class="teaser" aria-label="Deictic Policy closed-loop interface demonstration">
+    <figure>
+      <div class="instruction" role="group" aria-label="Steps eight and nine of the instruction">
+        <span>“… <a href="media/steps-8-9.mp4#t=1" data-phrase="0" data-start="0">put the red block</a>
+          <a href="media/steps-8-9.mp4#t=3.5" data-phrase="1" data-start="2.5">on the brown pad</a>,</span>
+        <span><a href="media/steps-8-9.mp4#t=6.5" data-phrase="2" data-start="5.5">put the blue block</a>
+          <a href="media/steps-8-9.mp4#t=9" data-phrase="3" data-start="8">on the gray pad</a>, …”</span>
+      </div>
+      <div class="labels"><span>Head camera</span><span>Grounding map (pick)</span></div>
+      <video id="opening" muted playsinline controls loop preload="auto" width="1296" height="400"
+        poster="media/steps-8-9.jpg" src="media/steps-8-9.mp4"
+        aria-label="Steps 8 and 9 of an unseen 12-step rollout. The active phrase and 2D grounding map shift from the red block to the brown pad, then to the blue block and the gray pad."></video>
+      <figcaption><strong>Deictic Policy interface across steps 8 and 9 of an unseen 12-step plan.</strong>
+        Visual feedback advances the active phrase and 2D grounding map after every action chunk without System 2 calls, while the action expert receives only marked visual tokens, the discrete action type, and joint state, never raw text.
+        <span class="synced" hidden>Click any phrase above to seek.</span>
+        <button type="button" hidden aria-controls="opening">Play</button></figcaption>
+    </figure>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>Most vision-language-action (VLA) policies pass full instructions alongside images directly into motor control, treating language as static input rather than a control signal. Keeping raw text inside motor control ties execution to training lengths and phrasings, and policies still ignore the instruction whenever images already predict the motion. Instead, we redesign the interface to turn language into an explicit closed-loop signal specifying what to do and where to act. Following human eye-hand coordination, where eyes fixate one target shortly before the hand acts, Deictic Policy leaves language to a pretrained vision-language model (VLM) and gives motor control one fixed visual interface. Before each action chunk, a monotonic pointer tracks the active phrase from visual feedback without text decoding, and a grounding head marks its target on a 2D map. The action expert receives only this map, a discrete action type, and joint state, never raw text. We pretrain the pointer and grounding heads on narrated human-gaze videos, which expose where to look and when to switch, and adapt switch timing on robot demonstrations for gaze-free execution. Before any robot training, this gaze pretraining transfers target localization zero-shot to robot scenes at a 57.8% hit rate versus 10.8% with an untrained head. After robot adaptation, acting on one visually marked target at a time lets short-horizon skills transfer across longer and reworded plans. Trained on 1–4 step RoboTwin 2.0 plans, Deictic Policy finishes 96.7% of unseen 12-step plans unaided and 68.3% when reworded, compared with 13.3% and 1.7% for a whole-instruction baseline sharing the same frozen VLM.</p>
+  </section>
+
+  <section id="video" aria-labelledby="video-heading">
+    <h2 id="video-heading">Video</h2>
+    <figure>
+      <div class="player">
+        <video id="talk" controls playsinline preload="metadata" width="1920" height="1080" poster="media/video-poster.jpg"
+          aria-label="Deictic Policy narrated paper video with English subtitles.">
+          <source src="media/deictic-policy.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="watch" aria-label="Play paper video" aria-controls="talk" hidden>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M7 3 25 14 7 25Z"/></svg>
+          <span class="duration"></span>
+        </button>
+      </div>
+      <figcaption class="video-bar">
+        <span>Voice-narrated paper walkthrough with burned-in English subtitles.</span>
+        <span class="film-links">
+          <a href="transcript.html">Transcript</a>
+          <a href="media/deictic-policy.mp4" download>MP4</a>
+          <a href="media/narration.vtt" download>Captions</a>
+        </span>
+      </figcaption>
+    </figure>
+    <ol class="chapters" aria-label="Video chapters">
+      <!-- chapters:start -->
+      <li><a href="media/deictic-policy.mp4#t=4.875"><span>0:04</span> Language as a control signal</a></li>
+      <li><a href="media/deictic-policy.mp4#t=29.458"><span>0:29</span> Human gaze and deictic strategy</a></li>
+      <li><a href="media/deictic-policy.mp4#t=48.042"><span>0:48</span> Closed-loop visual control interface</a></li>
+      <li><a href="media/deictic-policy.mp4#t=78.417"><span>1:18</span> Unified human-gaze supervision</a></li>
+      <li><a href="media/deictic-policy.mp4#t=115.125"><span>1:55</span> Experimental verification</a></li>
+      <li><a href="media/deictic-policy.mp4#t=164.792"><span>2:44</span> Summary</a></li>
+      <!-- chapters:end -->
+    </ol>
+  </section>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <figure>
+      <a class="plate overview" href="media/overview.svg" aria-label="Enlarge Figure 1 from the paper">
+        <img src="media/overview.svg" width="3204" height="702" loading="lazy" alt="Comparison between a Standard VLA, Deictic Policy with human-gaze-inspired closed-loop pointing, and 12-step completion bar charts.">
+      </a>
+      <figcaption><strong><a href="paper.pdf#page=1">Figure 1.</a> Closed-loop instruction grounding turns language into an explicit visual control signal.</strong> (a) Standard VLAs feed full instructions directly into motor control, leaving the policy to infer which words govern each movement and forcing slow System 2 checks between steps. (b) Inspired and supervised by human gaze, Deictic Policy tracks the active phrase online with a monotonic pointer and passes only marked visual tokens, a <code>pick</code> or <code>place</code> type, and joint state without text. (c) Trained on 1–4 step plans with the same frozen VLM, Deictic Policy finishes 38–39 of 40 unseen 12-step plans unaided and 26–29 when reworded, compared with 5–6 and 0–1 for the whole-instruction baseline.</figcaption>
+    </figure>
+    <p>Standard imitation pairs an entire trajectory with one unsegmented instruction, leaving motor control to infer phrasing, task progress, and target locations jointly. Whenever images predict the motion, policies repeat familiar scene behaviors, and hierarchical systems work around this by pausing seconds to tens of seconds between steps for System 2 checks. Keeping raw text inside motor control leaves the role of language unspecified, so extra losses or additional demonstrations still fail to decouple motor control from unseen phrasings and longer horizons.</p>
+    <p>Human eye-hand coordination shows both how to design and how to supervise an explicit control interface. Following <a href="https://doi.org/10.1017/S0140525X97001611">Ballard et al. (1997)</a>, our eyes fixate one target at a time shortly before the hand acts, revealing both <em>where to look</em> and <em>when to switch</em>. Deictic Policy translates this division into three components, combining an explicit text-free visual control interface, closed-loop phrase tracking without System 2 calls, and unified human-gaze supervision.</p>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+
+    <section id="interface">
+      <h3>1. An Explicit Closed-Loop Visual Control Interface</h3>
+      <p>Deictic Policy separates language grounding and progress tracking from motor control. Each instruction is split once into phrases naming one object or location with a discrete <code>pick</code> or <code>place</code> action type. Before every action chunk, a LoRA-tuned <span class="model-name">Qwen3-VL-4B</span> backbone fuses two consecutive head-camera views with the full instruction and updates two lightweight heads without text decoding or external System 2 calls.</p>
+      <figure>
+        <a class="plate architecture" href="media/method.svg" aria-label="Enlarge the architecture from Figure 2">
+          <img src="media/method.svg" width="2808" height="1542" loading="lazy" alt="Architecture of Deictic Policy: two camera frames and the instruction enter Qwen3-VL; a pointer head selects the active phrase and a grounding head predicts a 2D target map; only marked visual tokens, action type, and joint state enter the flow-matching action expert.">
+        </a>
+        <figcaption><strong><a href="paper.pdf#page=2">Figure 2, bottom.</a> Deictic Policy architecture and text-free motor interface.</strong> At test time without gaze, visual feedback updates the monotonic pointer and 2D grounding map before each chunk without System 2 calls. Only joint state, marked visual tokens, and the discrete action type reach the 0.25B flow-matching action expert, never raw text.</figcaption>
+      </figure>
+      <p><strong>Monotonic pointer.</strong> The pointer head scores the final prompt state against each phrase, and an online forward filter smooths predictions with stay-or-advance transitions to disambiguate repeated objects while keeping progress monotonic. <strong>Isolated grounding map.</strong> To make localization independent of instruction length, we append an isolated copy of each phrase with a custom causal mask so each copy attends only to visual tokens and itself, producing a peak-normalized 10×14 target map. <strong>Text-free action expert.</strong> Visual tokens precede all text in causal attention, so passing only map-weighted visual tokens, action type, and joint state prevents language shortcuts and keeps motor inputs fixed across lengths and phrasings.</p>
+    </section>
+
+    <section id="supervision">
+      <h3>2. Unified Human-Gaze Supervision for the VLM Interface</h3>
+      <p>Separating language from motor control at a visual bottleneck works only if the VLM predicts reliable targets and transitions across novel phrasings and scenes. Rather than relying on narrow robot demonstrations alone, we pretrain the VLM on narrated egocentric human videos from <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>. Across 151 kitchen videos covering 9 participants and 23,075 segments, human gaze hits the active object in 51.7% of segments versus 11.2% under circular shifts, leading the hand by a median of 1.1 seconds.</p>
+      <figure>
+        <a class="plate supervision" href="media/method.svg" aria-label="Enlarge training data and supervision from Figure 2">
+          <picture>
+            <source media="(max-width:680px)" srcset="media/training-details.webp" width="1344" height="1860">
+            <img src="media/method.svg" width="2808" height="1542" loading="lazy" alt="Human gaze video, planned VR teleoperation, and simulation gripper events all supervise pointer transition windows via CTC-style dynamic programming and grounding target heatmaps via spatial and contrastive cross-entropy.">
+          </picture>
+        </a>
+        <figcaption><strong><a href="paper.pdf#page=2">Figure 2, top and middle.</a> Unified supervision for pointer timing and target grounding.</strong> Human gaze video, planned VR teleoperation, and simulated gripper events all supervise transition windows for CTC-style pointer training and 2D target Gaussians for spatial grounding. <span class="desktop-only">The real-robot VR passthrough setup in the center is planned validation work.</span></figcaption>
+      </figure>
+      <p>Each gaze-to-hand interval defines a transition window, allowing CTC-style dynamic programming to train the pointer over valid non-decreasing paths without exact switch timestamps. The same fixation supervises the 2D target Gaussian while contrastive cross-entropy suppresses other phrases. After human-video pretraining, robot demonstrations adapt switch timing to robot pace using gripper events in simulation or planned VR passthrough gaze on real robots. We then freeze the VLM to train the action expert, requiring no eye tracker at test time. This unified supervision and text-free interface yield two testable predictions. First, human-gaze pretraining should transfer <em>where to look</em> zero-shot to robot scenes before robot training. Second, holding motor inputs fixed at one marked target should carry 1–4 step skills to unseen 12-step and reworded plans.</p>
+    </section>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+
+    <section id="rollout-explorer">
+      <h3>1. Continuous 12-Step Execution Without System 2</h3>
+      <p>On RoboTwin 2.0 Shuttle, only the instruction assigns blocks to pads, and recurring layouts hide progress from single images. Trained solely on 1,000 scripted 1–4 step demonstrations using one template, Deictic Policy executes unseen 12-step plans continuously without System 2 calls or interventions.</p>
+      <figure class="rollout-box">
+        <video id="rollout12" muted playsinline controls loop preload="metadata" width="1296" height="458"
+          poster="media/rollout-12.jpg" src="media/rollout-12.mp4"
+          aria-label="Full 12-step unaided rollout showing head camera on the left and live grounding map on the right across all 12 steps."></video>
+        <div class="step-nav" role="group" aria-label="Jump to step in 12-step rollout">
+          <span class="step-label">Step</span>
+          <div class="step-pills">
+        <!-- rollout-steps:start -->
+        <a href="media/rollout-12.mp4#t=0.000" data-step="1" data-start="0.000" title="Step 1: put the blue block on the orange pad">1</a>
+        <a href="media/rollout-12.mp4#t=1.667" data-step="2" data-start="1.667" title="Step 2: put the green block on the brown pad">2</a>
+        <a href="media/rollout-12.mp4#t=3.333" data-step="3" data-start="3.333" title="Step 3: put the red block on the pink pad">3</a>
+        <a href="media/rollout-12.mp4#t=4.833" data-step="4" data-start="4.833" title="Step 4: put the yellow block on the black pad">4</a>
+        <a href="media/rollout-12.mp4#t=6.667" data-step="5" data-start="6.667" title="Step 5: put the green block on the olive pad">5</a>
+        <a href="media/rollout-12.mp4#t=8.333" data-step="6" data-start="8.333" title="Step 6: put the blue block on the cyan pad">6</a>
+        <a href="media/rollout-12.mp4#t=10.000" data-step="7" data-start="10.000" title="Step 7: put the yellow block on the orange pad">7</a>
+        <a href="media/rollout-12.mp4#t=11.500" data-step="8" data-start="11.500" title="Step 8: put the red block on the brown pad">8</a>
+        <a href="media/rollout-12.mp4#t=13.333" data-step="9" data-start="13.333" title="Step 9: put the blue block on the gray pad">9</a>
+        <a href="media/rollout-12.mp4#t=15.000" data-step="10" data-start="15.000" title="Step 10: put the green block on the pink pad">10</a>
+        <a href="media/rollout-12.mp4#t=16.667" data-step="11" data-start="16.667" title="Step 11: put the blue block on the black pad">11</a>
+        <a href="media/rollout-12.mp4#t=18.333" data-step="12" data-start="18.333" title="Step 12: put the yellow block on the gray pad">12</a>
+        <!-- rollout-steps:end -->
+          </div>
+        </div>
+        <figcaption><strong>Continuous 12-step execution without System 2 or interventions.</strong> All 118 closed-loop action chunks of an unseen 12-step Shuttle plan played at 6 chunks per second, showing the head camera on the left and the active 2D grounding map passed to the text-free action expert on the right. Click any step number to jump.</figcaption>
+      </figure>
+    </section>
+
+    <section id="quant-results">
+      <h3>2. Transfer to Unseen 12-Step and Reworded Plans</h3>
+      <p>We compare Deictic Policy against a whole-instruction baseline sharing the exact same gaze-pretrained, frozen Qwen3-VL across 40 unseen plans and 3 training seeds. On unseen 12-step plans, Deictic Policy finishes <strong>96.7%</strong> unaided on original phrasing and <strong>68.3%</strong> when every step is reworded using five unseen templates, compared with 13.3% and 1.7% for the baseline. On step 1 alone, before layouts repeat or interventions occur, lengthening the plan lowers the baseline from 100% at 4 steps to 85% original and 80% reworded while Deictic Policy holds <strong>100%</strong> across all 240 trials, with flat RTX 4090 chunk latency at 186.4 ms for 4 steps and 189.7 ms for 12 steps.</p>
+      <figure>
+        <div class="plot-frame">
+          <a class="plate curve" href="media/results.svg" aria-label="Enlarge Figure 3 from the paper">
+            <img src="media/results.svg" width="1242" height="662" loading="lazy" alt="Survival curves showing the share of 12-step plans completed unaided through each step for Deictic Policy in blue versus the whole-instruction baseline in green.">
+          </a>
+        </div>
+        <figcaption><strong><a href="paper.pdf#page=5">Figure 3.</a> Unaided completion through each step on unseen 12-step plans.</strong> Percentage of 40 plans finished without intervention up to each step, with large markers showing 3-seed means and small dots showing individual seeds. Shaded steps 1–4 mark the 1–4 step training horizon. Deictic Policy stays high in blue while the whole-instruction baseline sharing the same frozen VLM falls sharply in green.</figcaption>
+      </figure>
+      <figure class="table-wrap">
+        <!-- scores:start -->
+        <table class="full-scores">
+        <thead>
+          <tr><th rowspan="2" scope="col">Test condition</th><th colspan="2" scope="colgroup" class="group-ours">Deictic Policy (ours)</th><th colspan="2" scope="colgroup" class="group-base">Whole-instruction</th></tr>
+          <tr><th scope="col">Step rate</th><th scope="col">Unaided (/40)</th><th scope="col">Step rate</th><th scope="col">Unaided (/40)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">4 steps</th><td class="ours">0.988–1.000</td><td class="ours">38–40 (98.3%)</td><td class="base">0.994–1.000</td><td class="base">39–40 (99.2%)</td></tr>
+          <tr class="hl"><th scope="row">12 steps</th><td class="ours">0.996–0.998</td><td class="ours">38–39 (96.7%)</td><td class="base">0.808–0.817</td><td class="base">5–6 (13.3%)</td></tr>
+          <tr class="sep"><th scope="row">4 steps, reworded</th><td class="ours">0.988–0.994</td><td class="ours">38–39 (96.7%)</td><td class="base">0.975–0.981</td><td class="base">36–37 (90.8%)</td></tr>
+          <tr class="hl"><th scope="row">12 steps, reworded</th><td class="ours">0.967–0.975</td><td class="ours">26–29 (68.3%)</td><td class="base">0.642–0.681</td><td class="base">0–1 (1.7%)</td></tr>
+        </tbody>
+      </table>
+        <!-- scores:end -->
+        <figcaption><strong><a href="paper.pdf#page=4">Table I.</a> Generalization across unseen lengths and rewordings on RoboTwin 2.0 Shuttle.</strong> Per-step completion and unaided full plans out of 40 unseen plans (min–max over 3 seeds, with 3-seed mean percentages in parentheses). Both policies share the same gaze-pretrained, frozen Qwen3-VL trained only on 1–4 step plans.</figcaption>
+      </figure>
+    </section>
+
+    <section id="diagnostics">
+      <h3>3. Why Removing Text Prevents Shortcuts and What Human Gaze Contributes</h3>
+      <p>Two analyses explain why our interface and supervision work. First, adding a grounding map is not enough if text remains inside motor control. In a diagnostic expert given both text and the map across 1,378 pick frames, clearing the map shifts normalized pick actions by only <strong>1.3×10<sup>−5</sup> MSE</strong> versus <strong>0.046 MSE</strong> when masking text, confirming that imitation ignores spatial grounding until text is removed. Second, evaluated on 1,300 earlier RoboTwin demonstrations before any robot training, HD-EPIC gaze pretraining transfers <em>where to look</em> zero-shot at a <strong>57.8%</strong> hit rate across 5,453 held-out frames versus 10.8% with an untrained head, where chance is 6%. Switch timing reflects faster human pacing at 3.7% zero-shot within ±0.25 s across 150 instructions and adapts on robot demonstrations to <strong>90.7%</strong>, outperforming an 80.7% average-duration timer.</p>
+      <figure>
+        <div class="plot-frame tight">
+          <a class="plate diag" href="media/diagnostics.svg" aria-label="Enlarge diagnostic and gaze-transfer charts">
+            <img src="media/diagnostics.svg" width="860" height="275" loading="lazy" alt="Three-panel scientific chart: (a) log-scale diagnostic MSE shift 0.046 masking text versus 1.3e-5 clearing map; (b) zero-shot localization 57.8% gaze-pretrained versus 10.8% untrained and 6% chance; (c) pointer switch timing 3.7% zero-shot, 80.7% timer, 90.7% robot-adapted.">
+          </a>
+        </div>
+        <figcaption><strong>Text-shortcut diagnosis and human-gaze transfer (Sections IV-C and IV-D).</strong> (a) In a diagnostic expert given both text and the grounding map, clearing the map barely shifts pick actions at 1.3×10<sup>−5</sup> MSE versus 0.046 MSE when masking text, showing why text must leave motor control. (b) Human-gaze pretraining transfers 3×3 target localization zero-shot to robot frames at 57.8% versus 10.8% untrained before robot fine-tuning. (c) Pointer transitions adapt on robot demonstrations to 90.7% within ±0.25 s, outperforming an 80.7% average-duration timer.</figcaption>
+      </figure>
+    </section>
+  </section>
+
+  <section id="plan">
+    <h2>Experimental Plan</h2>
+    <p>Section V of the paper specifies four falsifiable studies that test our explicit visual control interface and unified gaze supervision beyond current Shuttle results.</p>
+    <div class="plan-grid">
+      <ol class="plan-list">
+        <li><strong>Stress-testing the visual interface.</strong> Extend Shuttle to 16 and 24 steps and add a visible-progress task, comparing against active-phrase, history-conditioned, and subtask-decoding baselines.</li>
+        <li><strong>Changing the goal in a fixed scene.</strong> Evaluate reversed orders and swapped object roles from an identical initial state to verify that language directly redirects the map and arm.</li>
+        <li><strong>Isolating gaze pretraining, scaling, and noise.</strong> Compare HD-EPIC gaze against native Qwen3-VL pointing and 2D referring-expression pretraining across 50 to 1,000 demos, varying video volume and gaze noise.</li>
+        <li><strong>Real-robot control with VR passthrough gaze.</strong> Collect 50 to 100 demos each on pick-and-place, wiping, and pressing on an ARX X5 arm with PICO VR passthrough gaze to supervise tasks beyond grasping.</li>
+      </ol>
+      <figure class="plan-photo">
+        <img src="media/teleop-planned.jpg" width="800" height="500" loading="lazy" alt="Operator wearing a PICO VR headset teleoperating an ARX X5 robotic arm on a tabletop workspace.">
+        <figcaption><strong>Planned real-robot VR gaze setup.</strong> ARX X5 arm with head RGB-D and wrist cameras plus calibrated PICO VR passthrough gaze to extend unified gaze supervision beyond grasping.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="bib-head">
+      <h2>BibTeX</h2>
+      <button type="button" id="copy-bib">Copy</button>
+    </div>
+    <pre><code id="bib-code">@misc{zhang2026deictic,
+  title  = {Deictic Policy: Learning Closed-Loop Instruction Grounding from Human Gaze},
+  author = {Zhang, Kaiyuan and Chen, Yinuo and Han, Yu and Ding, Fangqiang},
+  year   = {2026},
+  url    = {https://zhangkaiyuan007.github.io/deictic-policy/}
+}</code></pre>
+  </section>
+
+  <footer>Page layout adapted from <a href="https://nerfies.github.io/">Nerfies</a> and <a href="https://cshizhe.github.io/projects/pointact.html">PointACT</a>.</footer>
+</main>
+
+<dialog id="viewer" aria-labelledby="figure-title">
+  <div class="figure-bar">
+    <span id="figure-title"></span>
+    <a class="source" href="paper.pdf">Paper PDF</a>
+    <button type="button" class="magnify">Zoom in</button>
+    <form method="dialog"><button aria-label="Close figure" autofocus>Close</button></form>
+  </div>
+  <div class="figure-view" tabindex="0" role="region" aria-label="Enlarged figure"></div>
+</dialog>
 </body>
 </html>

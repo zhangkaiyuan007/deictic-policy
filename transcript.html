@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deictic Policy | Video transcript</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="transcript">
+  <p class="byline"><a href="index.html">Deictic Policy</a></p>
+  <article>
+    <!-- narration:start -->
+    <h1>Deictic Policy: Video Transcript</h1>
+    <p>Deictic Policy, learning closed-loop instruction grounding from human gaze.</p>
+    <p>In physical tasks, language is not static text. It is a live control signal guiding each action as scenes change.</p>
+    <p>Most VLAs instead feed full instructions directly into motor control, treating language as static input.</p>
+    <p>Policies ignore meaningless tokens on LIBERO-PRO and drop from 93.8 to 21.4 percent on LangGap. System 2 pauses every step, while extra losses still keep raw text.</p>
+    <p>We instead make language an explicit closed-loop signal. Digital intelligence scales web data for a black box. In physical tasks, human gaze exposes target selection. Here, gaze reaches the filter 2.1 seconds before contact. In Ballard's deictic strategy, eyes expose where to look and when to switch.</p>
+    <p>Deictic Policy leaves language to Qwen3-VL, fusing two recent views with the split instruction. A pointer head tracks the active phrase monotonically from visual feedback without System 2. A grounding head locates each isolated phrase as a 2D map independent of plan length. Only marked visual tokens, action type, and joint state reach the action expert, never text.</p>
+    <p>Across steps eight and nine, visual feedback advances the pointer from red block to brown pad, then blue block and gray pad.</p>
+    <p>Training the VLM is part of designing this architecture. We pretrain on 23,075 HD-EPIC segments, where gaze hits the target 1.1 seconds before the hand.</p>
+    <p>Gaze-to-hand windows supervise the pointer CTC-style without exact timestamps, while the fixation supervises the target map. Robot demos adapt switch timing via gripper events or planned VR gaze. We freeze the VLM for gaze-free execution.</p>
+    <p>Two predictions follow. Gaze aligns pixels to transfer localization zero-shot, and a text-free visual interface should transfer 1 to 4 step skills to unseen 12-step and reworded plans.</p>
+    <p>Prediction one holds. Before robot training, gaze pretraining hits 57.8 percent zero-shot versus 10.8 untrained. Robot demos then adapt switch timing to 90.7 percent.</p>
+    <p>Trained on 1 to 4 Shuttle steps with the same frozen VLM, we hold 100 percent on step one versus 85 and 80. Beyond four steps, the baseline drops in green while Deictic Policy stays high at 190 millisecond chunk latency. On unseen 12-step plans, we finish 96.7 percent unaided and 68.3 percent reworded, versus 13.3 and 1.7 for the baseline.</p>
+    <p>Given both inputs, clearing the map shifts picks by 1.3 times 10 to the minus 5 MSE versus 0.046 masking text. Grounding is ignored until text leaves motor control.</p>
+    <p>Deictic Policy turns language into a closed-loop visual control signal, reserving System 2 for planning. Visit our project page for more.</p>
+    <!-- narration:end -->
+  </article>
+  <p class="back"><a href="index.html#video">Back to the video</a></p>
+</main>
+</body>
+</html>

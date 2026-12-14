@@ -1,7 +1,191 @@
-:root{--ink:#182923;--teal:#196346;--muted:#52665b;--line:#c8d1c6;--paper:#faf9f3;--band:#eff2e9;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Inter","Helvetica Neue",Arial,sans-serif}a{color:inherit;text-underline-offset:.2em}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #17745c;outline-offset:4px}
-.wrap{width:min(1320px,90%);margin:auto}header{border-bottom:1px solid var(--line)}.nav,.nav nav,.end,figcaption,.chapters{display:flex;align-items:center}.nav,.end,figcaption{justify-content:space-between}.nav{min-height:68px}.brand{font:600 22px Georgia,serif}.nav a{text-decoration:none}.nav nav{gap:28px;font-size:14px}.nav a:hover,figcaption a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(300px,.86fr) minmax(0,1.3fr);gap:5%;align-items:center;padding:clamp(48px,7vw,112px) 0}.intro>p:not([class]){max-width:47ch}.over{font:600 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 19px}.lead,h1,h2,h3,.quote{font-family:"Instrument Serif",Georgia,serif;font-weight:400}.lead{font-size:clamp(26px,2.6vw,41px);line-height:1.11;margin:0 0 20px}h1{font-size:clamp(54px,5.3vw,92px);line-height:.99;letter-spacing:-.055em;margin:0 0 20px}h2{font-size:clamp(36px,4vw,62px);line-height:1.04;letter-spacing:-.045em;margin:0 0 24px}h3{font-size:30px;line-height:1.15;margin:0}p{margin:0 0 18px}.authors{font-size:16px;font-weight:600;margin:24px 0 6px}.authors sup{color:var(--teal)}.credit,.note,figcaption{font-size:14px;color:var(--muted)}.button{display:inline-flex;gap:20px;align-items:center;text-decoration:none;background:var(--ink);color:white;padding:10px 18px;border-radius:4px;white-space:nowrap}.intro .button{margin-top:22px}.button:hover{background:var(--teal)}
-figure{margin:0}video{display:block;width:100%;aspect-ratio:16/9;background:#e8ece0;border:1px solid var(--line)}figcaption{padding:9px 0;gap:10px}.feature{padding:9px 9px 0;border:1px solid #b7c6b9;background:#eaf0e5}.feature figcaption{padding:10px 6px}.feature figcaption span{font-weight:600}
-.band{background:var(--band);border-block:1px solid var(--line)}.section-grid,.pair{display:grid;grid-template-columns:4fr 6fr;gap:8%;padding:clamp(54px,7vw,100px) 0}.section-grid p:last-child{margin-bottom:0}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-block:1px solid var(--line);margin:24px 0;padding:18px 0}.metrics strong,.metrics span{display:block}.metrics strong{font:normal clamp(30px,3.4vw,52px) Georgia,serif;color:var(--teal)}.metrics span{font-size:14px}.chapters{flex-wrap:wrap;gap:7px;margin:12px 0 3px;font-size:13px}.chapters[hidden]{display:none}.chapters span{margin-right:6px}button{border:1px solid #a9baab;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer;border-radius:3px}button:hover{background:#dce8dc}.tablewrap{min-width:0}table{width:100%;border-collapse:collapse;font-size:16px;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left;font:24px Georgia,serif;margin:0 0 16px}th,td{padding:10px 5px;border-bottom:1px solid var(--line)}th{font-weight:500}td:nth-child(2){color:var(--teal);font-weight:bold}thead th{font-size:14px;line-height:1.2}.tablewrap .note{margin-top:14px}.pair{border-top:1px solid var(--line);padding:35px 0 50px}.quote{font-size:24px;line-height:1.25}.end{gap:40px;padding:64px 0}.end h2{max-width:24ch;font-size:clamp(28px,3.4vw,47px);margin:0}footer{border-top:1px solid var(--line);padding:21px 0;color:var(--muted);font-size:13px}
-@media(max-width:820px){.hero,.section-grid,.pair{grid-template-columns:1fr;gap:27px}.intro{max-width:650px}.intro>p:not([class]){max-width:60ch}.hero{padding:35px 0}.feature{width:100%}.end{display:grid}.nav nav{gap:15px}.wrap{width:92%}}@media(max-width:420px){.nav nav{gap:10px;font-size:12px}.brand{font-size:19px}.metrics{gap:8px}.metrics strong{font-size:31px}.section-grid{padding:42px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@font-face { font-family:"Google Sans"; src:url("type/GoogleSans.ttf") format("truetype"); font-weight:400 700; font-display:swap }
+@font-face { font-family:"Source Sans 3"; src:url("type/SourceSans3.woff2") format("woff2"); font-weight:200 900; font-display:swap }
+
+:root {
+  --ink:#1a1d21; --sub:#525860; --blue:#1557a0; --blue-bg:#edf4fc; --blue-bd:#a9c4e4;
+  --green:#3b7a57; --green-bd:#aacab8;
+  --line:#e2e6eb; --soft:#f7f8fa;
+  --display:"Google Sans",system-ui,-apple-system,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,sans-serif;
+}
+
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html { scroll-behavior:smooth }
+body { margin:0; background:#ffffff; color:var(--ink); font:400 17.5px/1.64 var(--body); -webkit-font-smoothing:antialiased }
+a { color:var(--blue); text-decoration:none }
+a:hover { text-decoration:underline }
+:focus-visible { outline:2.5px solid var(--blue); outline-offset:3px }
+code { font:500 .88em ui-monospace,SFMono-Regular,Menlo,monospace; background:#f0f2f5; padding:1px 5px; border-radius:3px }
+p,figure { margin:0 }
+strong { font-weight:650 }
+.model-name { white-space:nowrap }
+img,video { display:block; width:100%; height:auto }
+
+/* Strict single-rail 860px academic column: every heading, paragraph, figure, video, caption, and table shares exact left/right edges. */
+main { max-width:916px; margin:0 auto; padding:0 28px }
+
+/* Header (only element centered, matching Nerfies / PointACT / Code as Policies) */
+header { text-align:center; padding:52px 0 34px }
+header p { text-align:center }
+h1,h2,h3 { font-family:var(--display); font-weight:550; letter-spacing:-.018em; line-height:1.18; margin:0 }
+h1 { font-size:clamp(30px,4vw,44px); line-height:1.15; letter-spacing:-.023em; text-wrap:balance; margin-bottom:18px }
+.authors { font:450 20px/1.45 var(--display); display:flex; flex-wrap:wrap; justify-content:center; gap:4px 26px }
+.authors sup, .credit sup { font-size:.68em; vertical-align:super; line-height:0 }
+.affiliation { margin-top:6px; font-size:18px; color:var(--sub); line-height:1.35 }
+.credit { margin-top:4px; font-size:14.5px; color:var(--sub); line-height:1.35 }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:22px }
+nav a { display:inline-flex; align-items:center; gap:7px; font:500 15px/1.35 var(--display);
+  background:#2c3137; color:#fff; border-radius:999px; padding:7.5px 17px; transition:background .15s ease }
+nav svg { width:15.5px; height:15.5px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+nav a:hover { background:#111417; text-decoration:none }
+
+/* Sections: pure white with crisp hairline rules, strictly left-aligned */
+main > section { padding:38px 0; border-top:1px solid var(--line); scroll-margin-top:16px }
+main > section.teaser { padding:6px 0 38px; border-top:0 }
+section section { margin-top:34px }
+section section:first-of-type { margin-top:22px }
+
+h2 { font-size:27px; text-align:left; margin-bottom:16px }
+h3 { font-size:20px; text-align:left; margin-bottom:12px }
+p { text-align:left; text-wrap:pretty }
+p + p { margin-top:14px }
+figure { margin:20px 0 }
+section > figure:last-child { margin-bottom:0 }
+figcaption { font-size:15px; line-height:1.5; color:var(--sub); text-align:left; margin-top:10px }
+figcaption strong { color:var(--ink) }
+
+/* Hero teaser (exact 860px rail, left-aligned strip & caption) */
+.instruction { font:450 clamp(16px,1.9vw,19px)/1.5 var(--display); margin-bottom:10px; text-align:left }
+.instruction span { display:inline-block }
+.instruction a { display:inline-block; color:var(--sub); padding:1px 3px; border-radius:3px; text-underline-offset:4px }
+.instruction [aria-current] { color:var(--blue); background:var(--blue-bg); text-decoration:underline; text-decoration-thickness:2px }
+.labels { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:6px; font:500 15px/1.3 var(--display); color:var(--sub); text-align:left }
+.labels span:last-child { color:var(--blue) }
+.teaser video { border:1px solid var(--line) }
+.teaser video:not([controls]) { cursor:pointer }
+.teaser button { font:600 1em var(--body); color:var(--blue); background:none; border:0; padding:0 .2em; cursor:pointer; margin-left:4px }
+.teaser button:hover { text-decoration:underline }
+
+/* Video section */
+#video { container-type:inline-size }
+#video .player { position:relative; width:100% }
+#video video { background:#fff; border:1px solid var(--line) }
+#video video:not(:fullscreen) { aspect-ratio:16/9; object-fit:contain; object-position:center top }
+#video video[controls]:not(:fullscreen) { --space:clamp(0px,86px - 8.5cqw,64px); height:calc(56.25cqw + var(--space)); aspect-ratio:auto }
+#video video[controls].captions:not(:fullscreen) { --space:clamp(38px,132px - 8.5cqw,120px) }
+#video video:not(:fullscreen)::cue { font-size:clamp(14px,2.35cqw,20px) }
+#video .watch { position:absolute; inset:0; background:transparent; border:0; color:#fff; width:100%; height:100%; cursor:pointer; display:grid; place-items:center }
+.watch svg { width:clamp(48px,8cqw,70px); background:rgb(20 24 30 / .84); border-radius:50%; padding:clamp(11px,1.9cqw,17px); transition:background .15s ease }
+.watch:hover svg { background:#111 }
+.duration:not(:empty) { position:absolute; bottom:12px; right:12px; font:550 14px/1.3 var(--display); font-variant-numeric:tabular-nums; padding:3px 8px; background:rgb(20 24 30 / .86); border-radius:3px }
+.video-bar { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; margin-top:10px }
+.film-links { display:inline-flex; gap:18px; font-weight:500 }
+.chapters { list-style:none; padding:14px 0 0; margin:16px 0 0; border-top:1px solid var(--line);
+  font-size:15.5px; line-height:1.4; text-align:left;
+  display:grid; grid-template-columns:1fr 1fr; gap:6px 32px }
+.chapters a { display:block; padding-block:3px }
+.chapters span { color:var(--sub); font-family:var(--display); font-size:14.5px; font-variant-numeric:tabular-nums; margin-right:10px }
+
+/* Paper figures (exact 860px rail, click-to-zoom) */
+.plate { display:block; width:100%; overflow:hidden; cursor:zoom-in }
+.architecture { aspect-ratio:468/95; position:relative }
+.architecture img { position:absolute; bottom:0 }
+.supervision { aspect-ratio:468/160.5 }
+.plot-frame { width:100%; border:1px solid var(--line); background:#fff; padding:22px 24px }
+.plot-frame.tight { padding:14px 12px }
+.plot-frame .curve { max-width:560px; margin:0 auto }
+
+/* Full 12-step rollout explorer */
+.rollout-box video { border:1px solid var(--line); background:#fff }
+.step-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px 12px; margin-top:12px }
+.step-label { font:550 14.5px/1 var(--display); color:var(--sub) }
+.step-pills { display:flex; flex-wrap:wrap; gap:6px }
+.step-pills a { display:inline-grid; place-items:center; min-width:32px; height:30px; padding-inline:6px;
+  font:500 14.5px/1 var(--display); font-variant-numeric:tabular-nums;
+  border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink) }
+.step-pills a:hover { border-color:var(--blue); color:var(--blue); text-decoration:none }
+.step-pills a[aria-current="true"] { background:var(--blue); border-color:var(--blue); color:#fff }
+
+/* Academic booktabs Table I (exact 860px width) */
+.table-wrap { overflow-x:auto }
+.full-scores { border-collapse:collapse; width:100%; background:#fff; font-size:16px; line-height:1.35; font-variant-numeric:tabular-nums }
+.full-scores thead { border-block:2px solid var(--ink) }
+.full-scores tbody { border-bottom:2px solid var(--ink) }
+.full-scores th, .full-scores td { padding:10px 12px; text-align:right; font-weight:450; white-space:nowrap }
+.full-scores thead th { font:600 14.5px/1.2 var(--display); color:var(--ink) }
+.full-scores th:first-child { text-align:left; padding-left:6px }
+.full-scores td:last-child, .full-scores th:last-child { padding-right:6px }
+.full-scores .group-ours { color:var(--blue); text-align:center; border-bottom:1.5px solid var(--blue-bd) }
+.full-scores .group-base { color:var(--green); text-align:center; border-bottom:1.5px solid var(--green-bd) }
+.full-scores td.ours { color:var(--blue); font-weight:650 }
+.full-scores td.base { color:var(--green) }
+.full-scores tr.hl { background:var(--blue-bg) }
+.full-scores tr.sep { border-top:1.5px solid #cfd6de }
+
+/* Experimental plan (aligned cleanly within 860px rail) */
+.plan-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:start; margin-top:14px }
+.plan-list { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:10px; font-size:16.5px; line-height:1.54 }
+.plan-photo { margin:0 }
+.plan-photo img { border:1px solid var(--line) }
+
+/* BibTeX */
+.bib-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px }
+.bib-head h2 { margin:0 }
+#copy-bib { font:500 14.5px/1 var(--display); padding:6px 13px; border:1px solid var(--line); border-radius:4px;
+  background:#fff; color:var(--ink); cursor:pointer }
+#copy-bib:hover { border-color:var(--blue); color:var(--blue) }
+#bibtex pre { background:var(--soft); border:1px solid var(--line); padding:16px 18px; margin:0;
+  font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+#bibtex pre code { background:none; padding:0; font:inherit }
+
+footer { border-top:1px solid var(--line); padding:26px 0 40px; text-align:left; color:var(--sub); font-size:14.5px }
+
+/* Standalone video & transcript pages */
+.film { max-width:916px; margin:34px auto 52px; padding:0 28px }
+.film .back { font-size:16px; margin-bottom:18px }
+.film #video { border-top:0; padding:0 }
+.video-title { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; justify-content:space-between; margin-bottom:14px }
+.video-title h1 { margin:0; font-size:clamp(24px,3.8vw,32px); text-align:left }
+.transcript { max-width:916px; margin:40px auto 64px; padding:0 28px; line-height:1.66 }
+.transcript h1 { margin:22px 0 18px; font-size:clamp(24px,3.6vw,32px); text-align:left }
+.transcript article p + p { margin-top:16px }
+.transcript .back { border-top:1px solid var(--line); padding-top:18px; margin-top:34px }
+
+/* Figure zoom dialog */
+.mobile-only { display:none }
+#viewer { width:min(95vw,1400px); max-width:none; max-height:92dvh; margin:auto; padding:0;
+  border:1px solid var(--line); border-radius:4px; color:var(--ink); background:#fff; overflow:hidden }
+#viewer::backdrop { background:rgb(16 20 24 / .72) }
+body:has(#viewer[open]) { overflow:hidden }
+.figure-bar { display:flex; align-items:center; gap:1.3em; padding:11px 22px;
+  font:500 15.5px/1.35 var(--display); border-bottom:1px solid var(--line) }
+.figure-bar span { margin-right:auto; font-weight:600 }
+.figure-bar button { cursor:pointer; font:inherit; padding:6px 0; border:none; background:none; color:var(--blue) }
+.figure-bar button:hover { text-decoration:underline }
+.figure-bar form button { color:var(--ink) }
+.figure-view { padding:20px; max-height:calc(92dvh - 54px); overflow:auto; overscroll-behavior:contain }
+.figure-view .plate { margin:auto; max-width:none; cursor:zoom-in }
+.figure-view.enlarged .plate { width:max(150%,1140px); cursor:zoom-out }
+.figure-view .supervision { aspect-ratio:468 / 160.5 }
+
+/* Responsive */
+@media (max-width:760px) {
+  main, .film, .transcript { padding-inline:18px }
+  body { font-size:16.5px }
+  header { padding:34px 0 24px }
+  h1 br { display:none }
+  .authors { font-size:17.5px; gap:2px 16px }
+  .affiliation { font-size:16px }
+  nav a { font-size:14px; padding:7px 14px }
+  main > section { padding:30px 0 }
+  .chapters, .plan-grid { grid-template-columns:1fr; gap:14px }
+  .plot-frame { padding:12px }
+  .full-scores { font-size:14.5px }
+  .full-scores th, .full-scores td { padding:8px 6px }
+}
+@media (max-width:680px) {
+  .mobile-only { display:inline }
+  .desktop-only { display:none }
+  .supervision { aspect-ratio:1344 / 1860; max-width:486px }
+}

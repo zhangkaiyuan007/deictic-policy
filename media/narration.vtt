@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.406
+Deictic Policy, learning closed-loop instruction grounding from human gaze.
+
+2
+00:00:04.856 --> 00:00:07.836
+In physical tasks, language is not static text.
+
+3
+00:00:07.836 --> 00:00:11.384
+It is a live control signal guiding each action as scenes change.
+
+4
+00:00:11.704 --> 00:00:15.724
+Most VLAs instead feed full instructions directly into motor control,
+
+5
+00:00:15.724 --> 00:00:17.680
+treating language as static input.
+
+6
+00:00:17.860 --> 00:00:20.535
+Policies ignore meaningless tokens on LIBERO-PRO
+
+7
+00:00:20.535 --> 00:00:24.735
+and drop from 93.8% to 21.4% on LangGap.
+
+8
+00:00:24.735 --> 00:00:29.068
+System 2 pauses every step, while extra losses still keep raw text.
+
+9
+00:00:29.468 --> 00:00:32.518
+We instead make language an explicit closed-loop signal.
+
+10
+00:00:32.518 --> 00:00:35.688
+Digital intelligence scales web data for a black box.
+
+11
+00:00:35.688 --> 00:00:39.356
+In physical tasks, human gaze exposes target selection.
+
+12
+00:00:39.536 --> 00:00:43.516
+Here, gaze reaches the filter 2.1 seconds before contact.
+
+13
+00:00:43.516 --> 00:00:47.624
+In Ballard's deictic strategy, eyes expose where to look and when to switch.
+
+14
+00:00:48.024 --> 00:00:50.639
+Deictic Policy leaves language to Qwen3-VL,
+
+15
+00:00:50.639 --> 00:00:54.264
+fusing two recent views with the split instruction.
+
+16
+00:00:54.444 --> 00:00:57.237
+A pointer head tracks the active phrase monotonically
+
+17
+00:00:57.237 --> 00:00:59.292
+from visual feedback without System 2.
+
+18
+00:00:59.472 --> 00:01:02.166
+A grounding head locates each isolated phrase
+
+19
+00:01:02.166 --> 00:01:04.560
+as a 2D map independent of plan length.
+
+20
+00:01:04.740 --> 00:01:08.083
+Only marked visual tokens, action type, and joint state
+
+21
+00:01:08.083 --> 00:01:10.332
+reach the action expert, never text.
+
+22
+00:01:10.652 --> 00:01:14.514
+Across steps eight and nine, visual feedback advances the pointer
+
+23
+00:01:14.514 --> 00:01:18.020
+from red block to brown pad, then blue block and gray pad.
+
+24
+00:01:18.420 --> 00:01:21.585
+Training the VLM is part of designing this architecture.
+
+25
+00:01:21.585 --> 00:01:25.490
+We pretrain on 23,075 HD-EPIC segments,
+
+26
+00:01:25.490 --> 00:01:28.932
+where gaze hits the target 1.1 seconds before the hand.
+
+27
+00:01:29.112 --> 00:01:33.662
+Gaze-to-hand windows supervise the pointer CTC-style without exact timestamps,
+
+28
+00:01:33.662 --> 00:01:36.312
+while the fixation supervises the target map.
+
+29
+00:01:36.492 --> 00:01:40.742
+Robot demos adapt switch timing via gripper events or planned VR gaze.
+
+30
+00:01:40.742 --> 00:01:43.380
+We freeze the VLM for gaze-free execution.
+
+31
+00:01:43.730 --> 00:01:48.415
+Two predictions follow. Gaze aligns pixels to transfer localization zero-shot,
+
+32
+00:01:48.415 --> 00:01:51.317
+and a text-free visual interface should transfer
+
+33
+00:01:51.317 --> 00:01:54.722
+1–4 step skills to unseen 12-step and reworded plans.
+
+34
+00:01:55.142 --> 00:01:59.340
+Prediction one holds. Before robot training, gaze pretraining
+
+35
+00:01:59.340 --> 00:02:02.822
+hits 57.8% zero-shot versus 10.8% untrained.
+
+36
+00:02:02.822 --> 00:02:06.566
+Robot demos then adapt switch timing to 90.7%.
+
+37
+00:02:06.966 --> 00:02:10.351
+Trained on 1–4 Shuttle steps with the same frozen VLM,
+
+38
+00:02:10.351 --> 00:02:14.214
+we hold 100% on step one versus 85% and 80%.
+
+39
+00:02:14.394 --> 00:02:17.115
+Beyond four steps, the baseline drops in green
+
+40
+00:02:17.115 --> 00:02:21.018
+while Deictic Policy stays high at 190 ms chunk latency.
+
+41
+00:02:21.418 --> 00:02:26.291
+On unseen 12-step plans, we finish 96.7% unaided
+
+42
+00:02:26.291 --> 00:02:32.050
+and 68.3% reworded, versus 13.3% and 1.7% for the baseline.
+
+43
+00:02:32.450 --> 00:02:35.927
+Given both inputs, clearing the map shifts picks
+
+44
+00:02:35.927 --> 00:02:40.418
+by 1.3e-5 MSE versus 0.046 masking text.
+
+45
+00:02:40.418 --> 00:02:44.330
+Grounding is ignored until text leaves motor control.
+
+46
+00:02:44.780 --> 00:02:48.675
+Deictic Policy turns language into a closed-loop visual control signal,
+
+47
+00:02:48.675 --> 00:02:52.508
+reserving System 2 for planning. Visit our project page for more.
